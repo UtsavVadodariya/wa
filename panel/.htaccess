@@ -1,0 +1,42 @@
+# EASYWAY Panel - Apache config (Hostinger)
+
+# Pretty URLs (optional later — for now we use page.php URLs directly)
+RewriteEngine On
+
+# Block direct access to sensitive folders
+RewriteRule ^config/        - [F,L]
+RewriteRule ^includes/      - [F,L]
+RewriteRule ^sql/           - [F,L]
+# NOTE: cron/ is intentionally web-accessible — scripts inside enforce token auth.
+
+# If file/dir doesn't exist, send 404 (don't expose Apache default)
+ErrorDocument 404 /404.php
+
+# Force index
+DirectoryIndex index.php
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Hide PHP version in headers
+<IfModule mod_php.c>
+    php_flag expose_php Off
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# Cache static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>

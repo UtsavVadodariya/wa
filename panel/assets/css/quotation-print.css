@@ -1,0 +1,102 @@
+/* Quotation/Invoice print — structure preserved from the original OrderPrintView.css */
+
+.content table {
+  border: 1px solid #595959;
+  border-collapse: collapse;
+  font-size: 12px !important;
+  width: 210mm !important;
+  background-color: #fff;
+  margin: auto;
+  padding: auto;
+  font-family: "Poppins", sans-serif;
+}
+
+.content table td,
+.content table th {
+  border: 1px solid #595959;
+}
+
+.content td,
+th {
+  padding: 0px 5px;
+  height: 20px;
+}
+
+.text-center { text-align: center !important; }
+.text-right  { text-align: right !important; }
+.text-left   { text-align: left !important; }
+
+.no-border-left   { border-left: hidden; }
+.no-border-right  { border-right: hidden; }
+.no-border-bottom { border-bottom: hidden !important; }
+.no-border-top    { border-top: hidden !important; }
+
+.border td { border-bottom: hidden !important; }
+
+.color   { background: #d3d3d3; }
+.font-size td { font-size: 12px !important; }
+
+.image-width { width: 10% !important; min-width: 10% !important; max-width: 10% !important; }
+
+.border-r-width { border-right-width: 5px; }
+.border-gray { border-right-color: #e5e5e5; }
+.vertical-top { vertical-align: top; }
+.height-5 { height: 5px; }
+.bg-gray { background-color: #e5e5e5 !important; }
+.font-13 { font-size: 12px !important; }
+
+.headerBorder {
+  border: 22px solid #eb268f;
+  border-bottom: none; border-right: none; border-left: none;
+}
+
+.image-width { width: 10% !important; min-width: 10% !important; max-width: 10% !important; }
+.header-width { width: 100% !important; margin: 0% !important; }
+
+.person_name { word-break: break-word; white-space: normal; overflow-wrap: anywhere; }
+
+@media print {
+  .page-break { page-break-after: always; }
+  .print-setting { display: none; }
+  .no-print { display: none !important; }
+
+  @page {
+    @bottom-left {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 12pt; text-align: end; margin-right: 10mm;
+      z-index: 99999 !important;
+    }
+  }
+  .watermarked-page::before {
+    content: ""; position: fixed; top: 35.73%; left: 33.95%;
+    width: 300px; height: 300px;
+    background-image: var(--logo-url);
+    background-size: contain; background-repeat: no-repeat; background-position: center;
+    opacity: 0.1; z-index: 9999; pointer-events: none;
+  }
+  * { font-size: 12px !important; }
+}
+
+.blank-row { height: 30px !important; }
+
+/* Make Chrome/Edge Ctrl+P render the coloured header/total bands and fit A4 */
+@media print {
+  @page { size: A4; margin: 6mm; }
+  html, body, body.quote-print-body { background: #fff !important; }
+  .print-shell { padding: 0 !important; }
+  .no-print { display: none !important; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .content table { width: 100% !important; }
+}
+.content, .content * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* On-screen wrapper so the A4 sheet sits nicely in the browser */
+body.quote-print-body { background: #f1f3f5; margin: 0; }
+.print-shell { padding: 20px 0; }
+.print-toolbar {
+  max-width: 210mm; margin: 0 auto 12px; display: flex; gap: 8px; justify-content: flex-end;
+  font-family: system-ui, sans-serif;
+}
+.print-toolbar .btn { padding: 8px 14px; border-radius: 8px; border: 0; cursor: pointer; font-size: 14px; }
+.print-toolbar .btn-print { background: #1d2b3a; color: #fff; }
+.print-toolbar .btn-back  { background: #e9ecef; color: #1d2b3a; text-decoration: none; display:inline-flex; align-items:center; }

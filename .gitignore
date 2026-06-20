@@ -1,0 +1,15 @@
+# Secrets & local config
+panel/config/config.php
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Composer (if used later)
+/vendor/
+composer.lock
